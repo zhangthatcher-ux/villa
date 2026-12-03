@@ -1,6 +1,6 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#222b26"><title>栖澜别墅 · Villa Serein</title><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#222b26"><title>栖澜行宫 · Villa Serein</title><style>
 *{box-sizing:border-box}body{margin:0;color:#fff9ed;background:#32382d;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}button{font:inherit;color:inherit;cursor:pointer}#scene{width:100%;height:100%;position:fixed;inset:0;touch-action:none}#shade{position:fixed;inset:0;background:linear-gradient(180deg,#13191494,transparent 28%,transparent 45%,#191e18d9);pointer-events:none}header{position:fixed;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:24px 4vw;gap:12px}.brand{display:flex;align-items:center;gap:12px;font:600 14px Georgia,serif;letter-spacing:.17em}.brand svg{width:33px;height:33px}.tools{display:flex;gap:8px}button{border:1px solid #f5edda70;background:#20281f9c;border-radius:22px;padding:9px 16px;backdrop-filter:blur(8px)}button:hover,button:focus-visible{background:#4a5543;outline:1px solid #ede5ca}.intro{position:fixed;bottom:14%;left:5vw;pointer-events:none}.intro button{pointer-events:auto}.eyebrow{font-size:11px;letter-spacing:.23em;color:#ede1bf}.rule{display:inline-block;width:32px;height:1px;background:#ddc59b;vertical-align:middle;margin-right:12px}h1{font:normal clamp(44px,6vw,88px)/1.1 Georgia,"Songti SC",serif;letter-spacing:.1em;margin:15px 0 3px}.latin{font:italic clamp(22px,2.6vw,40px)/1.2 Georgia,serif;color:#e9dfc9}.start{background:#efe5cb;color:#273029;border:0;margin-top:25px;padding:13px 24px;font-weight:600}.start:hover{color:white}footer{position:fixed;bottom:0;left:4vw;right:4vw;border-top:1px solid #ffffff50;padding:17px 0;display:flex;justify-content:space-between;gap:10px;font-size:12px;letter-spacing:.06em}.status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#c3d6a0;margin-right:9px}.playing .intro,.playing #shade{display:none}.playing header,.playing footer{filter:drop-shadow(0 1px 3px #222)}.playing footer{pointer-events:none}.playing #dot{position:fixed;top:50%;left:50%;width:4px;height:4px;border-radius:50%;background:#fff9;box-shadow:0 0 2px #222}dialog{color:#29332b;background:#f6f0e3;border:0;border-radius:15px;padding:25px;width:min(430px,90vw);box-shadow:0 12px 60px #10171060}dialog::backdrop{background:#141d17aa}dialog h2{font:26px Georgia,"Songti SC",serif;margin:0}dialog p{line-height:1.8}dialog button{float:right;background:#37473a;color:white}.plan{margin:18px 0;width:100%;display:block}.plan text{fill:#374235;font:2.5px sans-serif;text-anchor:middle}.plan path{stroke:#766d5e;stroke-width:.55;fill:none}#joy{display:none;touch-action:none;position:fixed;bottom:62px;left:24px;width:102px;height:102px;border:1px solid #fff9;background:#26362966;border-radius:50%}#joy i{position:absolute;left:32px;top:32px;width:36px;height:36px;border-radius:50%;background:#fff9}.touch.playing #joy{display:block}@media(max-width:620px){header{padding:17px 5vw}.brand{font-size:11px;gap:6px}.tools button{padding:7px 11px}footer{font-size:10px}.intro{bottom:20%}}@media(max-height:490px){.intro{bottom:18%}h1{font-size:40px}.start{margin-top:12px}.latin{font-size:20px}}
-</style></head><body><canvas id="scene"></canvas><div id="shade"></div><header><div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 28V14L20 5l17 9v14L20 36z M3 14l17 9 17-9 M20 23v13 M10 18v-6l10-5 M27 19V9"/></svg>VILLA SEREIN</div><div class="tools"><button id="map">平面图</button><button id="help">操作</button></div></header><main class="intro"><div class="eyebrow"><span class="rule"></span>三层私人宅邸 &nbsp;/&nbsp; ARCHITECTURAL TOUR</div><h1>栖澜别墅</h1><div class="latin">Villa Serein</div><button class="start" id="start">从花园入邸　 →</button></main><div id="dot"></div><footer><span class="status" id="room">挑高客厅</span><span id="hints">WASD / 方向键行走　·　鼠标环顾</span></footer><div id="joy"><i></i></div><dialog id="panel"><button id="close">关闭</button><div id="content"></div></dialog><script>
+</style></head><body><canvas id="scene"></canvas><div id="shade"></div><header><div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 28V14L20 5l17 9v14L20 36z M3 14l17 9 17-9 M20 23v13 M10 18v-6l10-5 M27 19V9"/></svg>VILLA SEREIN</div><div class="tools"><button id="map">平面图</button><button id="help">操作</button></div></header><main class="intro"><div class="eyebrow"><span class="rule"></span>皇家夏宫 &nbsp;/&nbsp; ARCHITECTURAL TOUR</div><h1>栖澜行宫</h1><div class="latin">Villa Serein</div><button class="start" id="start">进入皇家行宫　 →</button></main><div id="dot"></div><footer><span class="status" id="room">挑高客厅</span><span id="hints">WASD / 方向键行走　·　鼠标环顾</span></footer><div id="joy"><i></i></div><dialog id="panel"><button id="close">关闭</button><div id="content"></div></dialog><script>
 
 const obstacles=[];
 const EstateRender=(()=>{
@@ -82,6 +82,10 @@ const EstateRender=(()=>{
       float wood=step(.085,C.r-C.g)*step(.04,C.g-C.b);
       float grain=noise(uv*vec2(2.3,36.)+vec2(noise(uv*.9)*.8));
       vec3 base=C*(.969+.027*patch+.019*mix(fleck,.5,smoothstep(2.,9.,length(world-eye)))+wood*(grain-.5)*.12*(1.-smoothstep(5.,19.,length(world-eye))));
+      if(abs(n.y)<.35&&(distance(C,vec3(0.3216,0.4353,0.3804))<.001||distance(C,vec3(0.3490,0.4549,0.3804))<.001||distance(C,vec3(0.3804,0.4549,0.3569))<.001||distance(C,vec3(0.3843,0.4627,0.3529))<.001||distance(C,vec3(0.3961,0.4824,0.5647))<.001||distance(C,vec3(0.4000,0.4824,0.5216))<.001||distance(C,vec3(0.4000,0.4863,0.3882))<.001||distance(C,vec3(0.4392,0.5098,0.5725))<.001||distance(C,vec3(0.4471,0.5765,0.5529))<.001||distance(C,vec3(0.4510,0.4980,0.4314))<.001||distance(C,vec3(0.4549,0.4941,0.4078))<.001||distance(C,vec3(0.4627,0.5333,0.5922))<.001||distance(C,vec3(0.4745,0.4314,0.5176))<.001||distance(C,vec3(0.4824,0.5373,0.5137))<.001||distance(C,vec3(0.5059,0.5647,0.4706))<.001||distance(C,vec3(0.5176,0.2863,0.3137))<.001||distance(C,vec3(0.5216,0.2980,0.3333))<.001||distance(C,vec3(0.5216,0.4667,0.2745))<.001||distance(C,vec3(0.5255,0.4549,0.2784))<.001||distance(C,vec3(0.5333,0.3176,0.3608))<.001||distance(C,vec3(0.5451,0.5333,0.4863))<.001||distance(C,vec3(0.5725,0.4941,0.3765))<.001||distance(C,vec3(0.5843,0.3020,0.3373))<.001||distance(C,vec3(0.5882,0.4627,0.3255))<.001||distance(C,vec3(0.5961,0.4157,0.4588))<.001||distance(C,vec3(0.6118,0.4667,0.5137))<.001||distance(C,vec3(0.6353,0.5725,0.4196))<.001||distance(C,vec3(0.6431,0.5686,0.3961))<.001||distance(C,vec3(0.6471,0.5725,0.4392))<.001||distance(C,vec3(0.7137,0.6667,0.5412))<.001)&&length(world-eye)<13.){
+        vec2 t=uv*vec2(4.8,3.4);float leaf=cos(t.x*6.283+1.6*sin(t.y*6.283))*cos(t.y*6.283);
+        base*=1.+.082*smoothstep(.42,.82,leaf)*(1.-smoothstep(6.,13.,length(world-eye)));
+      }
       float ambient=.78+.09*n.y+.035*n.x-.023*n.z;
       vec3 light=vec3(ambient)+shadow*sunDot*vec3(.41,.33,.23);
       float interior=(1.-smoothstep(9.5,11.,world.x))*(1.-smoothstep(2.,5.,world.y));
@@ -177,12 +181,12 @@ for(let z=-9;z<8;z+=1.5) box(5,.003,z,10,.005,.012,'#b9aa93');
 box(-5,-.12,-1,10,.24,18,'#b19575');box(5,-.12,11.5,10,.24,7,'#51463e');
 for(let x=-9.9;x<0;x+=.22)box(x,.002,-1,.008,.005,18,'#987f65');
 box(5,5.82,-1,10.25,.24,18.2,'#e2d4b8');box(-5,3.31,-1,10.2,.25,18.2,wall);box(5,3.30,11.5,10,.24,7,'#51463e');
-partition(-10,-10,-10,8,[]);partition(-10,8,0,8,[]);partition(-10,-10,0,-10,[]);partition(-10,0,0,0,[[-7,1.6]]);
+partition(-10,-10,-10,8,[[-2,2.4]]);partition(-10,8,0,8,[]);partition(-10,-10,0,-10,[]);partition(-10,0,0,0,[[-7,1.6]]);
 partition(-4,0,-4,8,[[2,1.5]]);partition(-4,4,0,4,[[-2,1.5]]);
 partition(0,-10,0,8,[[-4,2.6],[2,1.4]],3.18);
 box(.02,4.44,-1,.20,2.52,18,wall);
 partition(0,8,10,8,[[7,1.7]],5.7);
-partition(0,8,0,15,[],3.18,'#54453f');partition(0,15,10,15,[],3.18,'#54453f');partition(10,8,10,15,[],3.18,'#54453f');
+partition(0,8,0,15,[],3.18,'#54453f');partition(0,14.88,10,14.88,[],3.18,'#54453f');partition(10,8,10,15,[],3.18,'#54453f');
 partition(0,-10,10,-10,[[.86,1.48]],5.7);
 for(const z of [-10,-7.34,-4.67,-2,1,3.33,5.67,8])box(10,2.85,z,.105,5.7,.085,iron,0,true);
 box(10,3.65,-1,.09,.075,18,iron);
@@ -379,11 +383,11 @@ obstacles.push({x:18.9,z:-.8,w:6.23,d:12.21,a:0});
       ball(x+Math.cos(a)*r,h*(.68+rand()*.18),z+Math.sin(a)*r,h*(.15+rand()*.09),h*(.16+rand()*.1),h*.19,['#687859','#7e8963','#556b52','#89936d'][i%4]);
     }
   }
-  box(34,-.42,0,24,.6,125,'#9caa80');
+  box(34,-.42,-25,24,.6,75,'#9caa80');
   box(3,-.45,-38,134,.66,55,'#9da884');
-  for(let i=0;i<11;i++)tree(45.5+rand()*7,-19+i*3.8,3.1+rand()*2.2);
-  for(let i=0;i<10;i++)tree(-10+i*4,-31-rand()*6,3.3+rand()*3.1);
-  for(let i=0;i<7;i++)ball(44+i*2.6,-1.6,-65+i*16,12+i%3,4.7+i%4,14+i%3,['#a3ae95','#b6baa3','#9caa95'][i%3]);
+  for(let i=0;i<11;i++)tree(55+rand()*7,-19+i*3.8,3.1+rand()*2.2);
+  for(let i=0;i<10;i++)tree(-10+i*4,-38-rand()*6,3.3+rand()*3.1);
+  for(let i=0;i<7;i++)ball(70+i*2.6,-1.6,-65+i*16,12+i%3,4.7+i%4,14+i%3,['#a3ae95','#b6baa3','#9caa95'][i%3]);
   for(let i=0;i<6;i++)ball(-55+i*18,-2,-52,19,6+i%3,11,'#a4b29b');
 }
 
@@ -401,6 +405,12 @@ function wingName(x,z,y){
 }
 function flight(x,z){if(z>=-18&&z<=-12){if(x>=2&&x<=4)return rise*(-12-z)/6;if(x>=6&&x<=8)return rise+rise*(z+18)/6}return null}
 function support(x,z,old){
+ if(Math.abs(old-3.6)<.37&&stateRoom(x,z))return 3.6;
+ const gallery=privateLevel(x,z);if(gallery!==undefined&&Math.abs(gallery-old)<.37)return gallery;
+ if(z>57&&z<=82&&x>=-14&&x<=38&&old<.1)return -.75;const palace=palaceFloor(x,z,old);if(palace!==undefined)return palace;
+ if(old>3.25&&old<3.95&&canopyWalk(x,z))return rise;
+ if(old<.37&&(inCourt(x,z)||x>=-14.1&&x<=-13.65&&Math.abs(z+17)<1.1))return 0;
+ const stair=foyerHeight(x,z,old);if(stair!==undefined)return stair;
  if(old>=3.4&&old<4.9){
  if(x>=9.7&&x<=14&&z>=-21&&z<=-18&&x>9.6)return rise;
  if(x>=11.55&&x<=14&&z>=-19&&z<=15.1)return 3.6+.9*Math.max(0,Math.min(1,(z+17)/6));
@@ -427,10 +437,10 @@ function support(x,z,old){
  if(!f)floor(-14,10,-24,-10);else{floor(-14,10,-24,-18);floor(-14,10,-12,-10);floor(-14,hole,-18,-12);floor(hole+2,10,-18,-12)}
  const ht=roof?1:3.6;
  if(f===1){
- b(-2,.42,-24,24,.84,.18,ivory,true);b(-2,3.22,-24,24,.76,.18,ivory);
+ b(-8.5,.42,-24,11,.84,.18,ivory,true);b(4.6,.42,-24,10.8,.84,.18,ivory,true);b(-2,3.22,-24,24,.76,.18,ivory);
  for(const x of [-13.8,-10.5,-7,-3.5,0,3.5,7,9.8])b(x,1.84,-24,.14,2.08,.14,dark);
- obstacles.push({x:-2,z:-24,w:24,d:.15,a:0,low:h,high:h+3.6});
- }else b(-2,ht/2,-24,24,ht,.15,ivory,true);b(-14,ht/2,-17,.15,ht,14,ivory,true);
+ for(const [x,w] of [[-8.5,11],[4.6,10.8]])obstacles.push({x,z:-24,w,d:.15,a:0,low:h,high:h+3.6});
+ }else b(-2,ht/2,-24,24,ht,.15,ivory,true);if(f<2){b(-14,ht/2,-21.1,.15,ht,5.8,ivory,true);b(-14,ht/2,-12.9,.15,ht,5.8,ivory,true);b(-14,3.08,-17,.15,1.04,2.4,ivory)}else b(-14,ht/2,-17,.15,ht,14,ivory,true);
  if(f)b(-2,ht/2,-10,24,ht,.15,ivory,true);
  else{b(-12,1.8,-10,4,3.6,.15,ivory,true);b(-5,3.39,-10,10,.42,.15,ivory)}
  if(f===1){b(10,.5,-22.55,.16,1,2.9,ivory,true);b(10,.5,-14,.16,1,8,ivory,true)}else b(10,.5,-17,.16,1,14,ivory,true);
@@ -467,7 +477,7 @@ function support(x,z,old){
 
  grandPiano(-11,-13.4);stool(-11,0,-14.45,1.0,.49);
  for(let i=0;i<3;i++){const x=-6+i*2;b(x,1.65,-10.15,1.45,1.8,.12,wood);b(x,1.65,-10.24,1.26,1.56,.08,[sage,'#bf835a','#889ca0'][i]);ball(x,1.7,-10.3,.43,.51,.06,ivory)}}
- if(f===1){shelf(-10.5,-23.55);seat(-12,-20.6);seat(-9,-20.6);table(-3.7,-22,3.3,1.3);seat(-3.7,-20.7);b(-3.7,1.16,-22,.9,.58,.09,dark);
+ if(f===1){shelf(-10.5,-23.55);seat(-12,-20.6);seat(-9,-20.6);table(-4.7,-22,2.9,1.3);seat(-4.7,-20.7);b(-4.7,1.16,-22,.9,.58,.09,dark);
  b(-11,.36,-12.1,3,.65,2.6,wood,true);b(-11,.78,-12.1,3,.28,2.6,ivory);b(-11,.96,-12.6,3,.12,1.6,sage);for(const x of [-11.75,-10.25])ball(x,1,-11.23,.57,.15,.33,ivory);
  b(-11,1,-10.6,3.3,1.75,.15,'#a1866b');for(const x of [-13,-9]){b(x,.34,-11,.72,.68,.62,wood);cyl(x,h+.81,-11,.08,.28,dark);cyl(x,h+1.04,-11,.19,.23,ivory)}
  table(-3.5,-12.8,2,1.2);seat(-4.15,-11.75);seat(-2.85,-11.75);cyl(-3.5,h+.99,-12.8,.16,.25,dark)}
@@ -522,10 +532,8 @@ function support(x,z,old){
  function block(x,y,z,w,h,d,c,solid=false){box(x,y,z,w,h,d,c,0,solid)}
  function post(x,z,height){block(x,.17,z,.91,.34,.91,cream,true);block(x,.44,z,.7,.2,.7,cream);block(x,height/2,z,.52,height,.52,cream);block(x,height-.2,z,.78,.23,.78,ivory)}
  function roof(l,r,n,s,e,h){
- const mid=(l+r)/2,top=e+h;
- for(const [x,other] of [[l,mid],[r,mid]]){const a=[x,e,n],b=[x,e,s],c=[other,top,s],d=[other,top,n];face(a,b,c,slate);face(a,c,d,slate)}
- for(const z of [s,n]){face([l,e,z],[r,e,z],[mid,top,z],cream);for(let i=0;i<14;i++){const dx=(i+.5)*(r-l)/28;for(const side of [-1,1])block(mid+side*dx,e+(h-h*2*dx/(r-l))/2,z,.046,h-h*2*dx/(r-l),.06,walnut)}}
- block(mid,e-.12,(n+s)/2,r-l,.24,s-n,cream);block(mid,top,(n+s)/2,.13,.12,s-n,slate);
+ const mid=(l+r)/2,cz=(n+s)/2;bRoof(mid,e,cz,r-l,s-n);
+ function bRoof(x,y,z,w,d){block(x,y-.09,z,w,.18,d,'#aca89b');for(const side of [-1,1]){block(x+side*(w/2-.10),y+.19,z,.18,.40,d,'#d6d0c2');block(x,y+.19,z+side*(d/2-.10),w-.36,.40,.18,'#d6d0c2')}}
  }
  block(7,-.93,33,57,.36,23,'#849574');block(-4,-.15,20.5,18,.3,11,'#bcab92');
  block(12,-.15,19,14,.3,8,'#d6c9b2');block(12,-.15,10,4,.3,10,'#cfbfa5');
@@ -535,7 +543,7 @@ function support(x,z,old){
  for(const x of [9.25,14.75])for(const z of [23.48,27.45])post(x,z,4.25);
  
  roof(4.55,19.45,14.75,23.55,7.90,2.36);
- roof(-13.55,5.2,14.65,25.69,3.76,1.54);
+ roof(-13.55,5.2,14.65,25.69,12.02,1.84);
  block(12,3.34,10,4.4,.22,10.65,cream);
  partition(5,23,19,23,[[12,2.8]],4.42,cream);partition(19,15,19,23,[[19,2.1]],4.42,cream);
  partition(5,15,19,15,[[12,2.8]],4.42,cream);partition(5,15,5,23,[[19,2.6]],3.65,cream);
@@ -564,7 +572,7 @@ function support(x,z,old){
  block(-8.6,.78,21,2.1,.13,5.2,walnut,true);
  for(const z of [19.1,22.9])block(-8.6,.36,z,1.55,.72,.29,bronze);
  for(const side of [-1,1])for(let i=0;i<4;i++){let x=-8.6+side*1.48,z=19.15+i*1.24;stool(x,0,z,.58,.54);block(x+side*.25,.77,z,.11,.58,.57,'#956f56');cyl(-8.6+side*.71,.86,z,.22,.035,ivory)}
- for(const [x,z,k] of [[6.25,16.3,1.45],[17.7,21.8,1.6],[-11.8,24.9,1.47],[3.7,24.6,1.38],[8.75,26.8,1.2],[15.25,26.8,1.2]])foliage(x,0,z,k);
+ for(const [x,z,k] of [[5.6,22.1,1.2],[18.4,22.1,1.2],[-11.8,24.9,1.47],[3.7,24.6,1.38],[8.75,26.8,1.2],[15.25,26.8,1.2]])foliage(x,0,z,k);
 }
 function stool(x,y,z,w,d){const wood='#674c38';for(const dx of [-1,1])for(const dz of [-1,1])box(x+dx*w*.38,y+.209,z+dz*d*.35,.053,.418,.053,wood);box(x,y+.411,z,w,.095,d,wood);box(x,y+.497,z,w+.04,.115,d+.035,'#a98665')}
 function foliage(x,y,z,s){
@@ -645,8 +653,14 @@ function grandPiano(x,z){
  for(let i=0;i<24;i++){let z=-17+i*.25,h=3.6+.9*(i+.5)/24;deck(11.55,14,z,z+.25,h);for(const x of [11.58,13.97]){piece(x,h+.53,z+.125,.08,1.06,.06,iron);piece(x,h+1.05,z+.125,.085,.075,.25,wood)}}
  deck(11.55,14,-11,15,4.5);for(const x of [11.6,13.95])rail(x,-11,x,15);
  for(const z of [-16,-9,-2,5,12])piece(13.8,2.12,z,.27,4.24,.28,cream,true);
- deck(5,19,15,23,4.5);deck(19,34,15,30,4.5);deck(3,19,23,29,4.5);deck(-9.5,3,26,34,4.5);
- windows(5,11.45,15);windows(14.08,34,15);side(5,15,23);side(34,15,30);
+ deck(5,19,15,15.65,4.5);deck(5,19,21.05,23,4.5);
+ for(const [l,r] of [[5,6.15],[9.25,14.75],[17.85,19]])deck(l,r,15.65,21.05,4.5);
+ for(const [l,r] of [[6.15,9.25],[14.75,17.85]]){
+ rail(l,15.68,r,15.68);rail(l+.015,15.7,l+.015,20.96);rail(r-.015,15.7,r-.015,20.96);
+ const inner=l<12?r-.775:l+.775;rail(inner-.735,21.08,inner+.735,21.08);
+ }
+ deck(19,34,15,30,4.5);deck(3,19,23,29,4.5);deck(-9.5,3,26,34,4.5);
+ windows(5,11.45,15);windows(14.08,34,15);side(5,15,17.65);side(5,20.4,23);side(34,15,30);
  side(19,15,17.7);side(19,20.1,23);side(19,23,25.1);side(19,27.6,30);
  windows(5,10.4,23);windows(13.6,18.9,23);windows(19,34,30);
  side(-9.5,26,34);side(3,26,26.4);side(3,28.65,34);windows(-9.5,3,34);windows(-9.5,3,26);
@@ -658,18 +672,343 @@ function grandPiano(x,z){
  box(9,-1.35,68,170,.7,117,'#92a07b');
  for(const x of [-12,36])for(const z of [39,46,53,60]){cyl(x,1.04,z,.14,3.6,wood);for(let k=0;k<5;k++){let a=k*2.4;ball(x+.78*Math.cos(a),3.06+.22*(k%2),z+.78*Math.sin(a),1.19,1.12,1.02,['#718660','#83946d','#64785a'][k%3])}}
  for(const x of [-6,30]){piece(x,-.51,50,6,.44,2,'#a79a80');for(let j=0;j<10;j++)ball(x-2.5+j*.54,-.12,50,.49,.41,.64,'#788766')}
- for(const x of [4,8,16,18.1]){piece(x,2.2,28.6,.31,4.4,.31,cream,true);piece(x,4.73,28.6,.46,.46,.46,cream)}
+ for(const x of [4,8,16,18.1]){piece(x,1.80,28.6,.31,5.20,.31,cream,true);piece(x,-.42,28.6,.52,.80,.52,cream,true);piece(x,4.73,28.6,.46,.46,.46,cream)}
  for(const [x,z] of [[-7.3,31],[.25,31],[28.5,27],[23,27]]){piece(x,4.75,z,1.9,.36,.94,wood,true);piece(x,5,z,1.94,.2,.94,'#d0bb9e');piece(x,5.28,z+.42,1.94,.55,.16,'#a49f85')}
  for(const [x,z] of [[-3.5,31],[25.7,26.5],[15.8,26.4]]){cyl(x,4.79,z,.19,.58,wood);cyl(x,5.12,z,.57,.09,cream)}
  for(const x of [6,17.8,32])foliage(x,4.5,x===32?28.6:21.6,1.2);
 }
 
+// Two mirrored return stairs. Both the treads and the walkable surfaces use these dimensions.
+const foyerStairs={left:6.15,width:1.55,north:17,south:21.05,landing:15.65,half:2.25,steps:14};
+function foyerHeight(x,z,old){
+ const {left,width,north,south,landing,half}=foyerStairs;
+ const local=12-Math.abs(x-12)-left;
+ if(local<0||local>2*width||z<landing||z>south)return undefined;
+ const run=z<north?half:local>=width?half*(south-z)/(south-north):half+half*(z-north)/(south-north);
+ if(Math.abs(run-old)<.37)return run;
+ // Below the landing or the taller flight there is standing room for a ground-floor passage.
+ if(old<.37&&run>1.98)return 0;
+ return null;
+}
+{
+ const {left,width,north,south,landing,half,steps}=foyerStairs;
+ for(const mirror of [false,true]){
+ const X=v=>mirror?24-v:v;
+ function slab(x,y,z,w,h,d,c){box(X(x),y,z,w,h,d,c)}
+ function guard(x,y,z,w,d){slab(x,y+1,z,w,.08,d,'#8a6547');obstacles.push({x:X(x),z,w,d,a:0,low:y+.24,high:y+1.02})}
+ slab(left+width,half-.12,(landing+north)/2,width*2,.24,north-landing,'#c7b69a');
+ guard(left+width,half,landing,width*2,.08);
+ for(const x of [left,left+2*width])guard(x,half,(landing+north)/2,.08,north-landing);
+ for(let j=0;j<=6;j++)slab(left+j*width/3,half+.5,landing,.046,1,.046,'#695b49');
+ for(const upper of [false,true]){
+ const x=left+(upper?.5:1.5)*width;
+ for(let i=0;i<steps;i++){
+ const depth=(south-north)/steps,z=upper?north+(i+.5)*depth:south-(i+.5)*depth,y=(upper?half:0)+(i+1)*half/steps;
+ slab(x,y-.12,z,width,.24,depth,'#d6c7af');slab(x,y+.006,z+(upper?-.42:.42)*depth,width-.05,.014,.038,'#a58a65');
+ for(const edge of [x-width/2+.037,x+width/2-.037]){
+ const front=upper?z-depth/2:z+depth/2,back=2*z-front,top=y+1,prev=top-half/steps;
+ const a=[X(edge-.035),prev,front],b=[X(edge+.035),prev,front],c=[X(edge+.035),top,back],d=[X(edge-.035),top,back];
+ const face=EstateRender.face;face(a,b,c,'#896747');face(a,c,d,'#896747');
+ for(const [u,v] of [[a,d],[b,c]]){const m=[u[0],u[1]-.07,u[2]],n=[v[0],v[1]-.07,v[2]];face(u,v,n,'#79593e');face(u,n,m,'#79593e')}
+ obstacles.push({x:X(edge),z,w:.065,d:depth,a:0,low:y+.24,high:y+1.02});
+ if(i%2===0)slab(edge,y+.48,z,.045,.96,.045,'#695b49');
+ }}
+ }
+ }
+}
+
+// The existing kitchen threshold and north-wing gallery open onto opposite corners.
+function inCourt(x,z){return x>=-40&&x<=-14&&z>=-20&&z<=13||x>=-14&&x<=-10&&z>=-3.3&&z<=-.7}
+function canopyWalk(x,z){return x>=-17.4&&x<=-13.7&&z>=-18.6&&z<=7.8}
+function courtRoom(x,z,y){if(y>3)return '二楼 · 树冠观景廊';if(x>-14)return '西侧木廊';if(x<-32)return '家庭起居厅';if(z<-12)return '庭院早餐室';if(z>7)return '庭院画室';return x>-17.4||x<-29||z<-9||z>4?'庭院回廊':'王室私园'}
+{
+ const oak='#947253',walnut='#71513e',limestone='#ddd0b6',bronze='#524e42',leaf='#75886b';
+ function slab(l,r,n,s,top,thick,col){box((l+r)/2,top-thick/2,(s+n)/2,r-l,thick,s-n,col)}
+ // Separate paving, planted court and room floors to avoid coincident surfaces.
+ slab(-40,-32,-20,13,0,.18,oak);slab(-32,-14,-20,-12,0,.18,oak);slab(-32,-14,7,13,0,.18,oak);
+ slab(-32,-14,-12,7,0,.18,limestone);slab(-14,-10,-3.3,-.7,0,.18,oak);
+ for(const z of [-3.3,-.7]){box(-12,1.56,z,4,3.12,.13,limestone,0,true);for(let i=0;i<10;i++)box(-13.85+i*.39,1.53,z+(z<-2?.08:-.08),.09,2.95,.05,oak)}
+ slab(-14,-10,-3.3,-.7,3.32,.2,walnut);
+ for(const x of [-40,-14]){const doors=x===-14?[[-17,2.4],[-2,2.6]]:[];partition(x,-20,x,13,doors,3.2)}
+ partition(-40,-20,-14,-20,[]);partition(-40,13,-14,13,[]);
+ // Low sills and tall open window bays frame the garden from inside the rooms.
+ function facade(a,b,fixed,alongX,doors){
+ let at=a;const panel=(lo,hi)=>{let len=hi-lo;if(len<=0)return;const p=(u,y,w,h,c,solid)=>box(alongX?u:fixed,y,alongX?fixed:u,alongX?w:.13,h,alongX?.13:w,c,0,solid);
+ p((hi+lo)/2,.39,len,.78,limestone,true);p((hi+lo)/2,3.01,len,.38,oak,false);
+ for(let u=lo;u<=hi;u+=2.45)p(u,1.79,.09,2.03,walnut,false)};
+ for(const d of doors){panel(at,d-1.05);at=d+1.05}panel(at,b)
+ }
+ facade(-20,13,-32,false,[-16,-3,10]);facade(-32,-14,-12,true,[-28,-19]);facade(-32,-14,7,true,[-28,-19]);
+ slab(-40.3,-31.75,-20.25,13.3,3.48,.25,walnut);slab(-31.75,-14,-20.25,-11.85,3.48,.25,walnut);slab(-31.75,-14,7,13.3,3.48,.25,walnut);
+ for(const [l,r,n,s] of [[-32,-29,-12,7],[-29,-17.4,-12,-9],[-29,-17.4,4,7]])slab(l,r,n,s,3.26,.15,oak);
+ for(const x of [-29.2,-17.55])for(const z of [-9.25,4.25])box(x,1.62,z,.22,3.24,.22,walnut,0,true);
+ for(const z of [-9.15,-4,0,4])box(-17.2,1.77,z,.18,3.54,.18,walnut,0,true);
+ slab(-17.4,-14,-18.65,7.84,3.6,.18,limestone);
+ function rail(x1,z1,x2,z2){const len=Math.hypot(x2-x1,z2-z1),n=Math.ceil(len/1.6);for(let i=0;i<=n;i++)box(x1+(x2-x1)*i/n,4.12,z1+(z2-z1)*i/n,.06,1.04,.06,bronze);
+ for(const y of [3.84,4.18,4.66])box((x1+x2)/2,y,(z1+z2)/2,Math.abs(x2-x1)||.07,.08,Math.abs(z2-z1)||.07,y>4.5?oak:bronze);
+ obstacles.push({x:(x1+x2)/2,z:(z1+z2)/2,w:Math.abs(x2-x1)||.08,d:Math.abs(z2-z1)||.08,a:0,low:3.6,high:4.7})}
+ rail(-17.35,-18.55,-17.35,-8.88);rail(-17.35,-6.92,-17.35,7.72);rail(-17.35,7.72,-14.1,7.72);rail(-14.1,-15.7,-14.1,7.72);
+ // A spreading tree and a shallow reflecting pool sit beside the through-path.
+ box(-23.6,.055,-3,6.7,.11,6.5,'#aaae87',0,true);cyl(-23.7,1.55,-3,.27,3.1,'#745b46',16);
+ for(let j=0;j<15;j++){let a=j*2.4,r=1.1+(j%4)*.4,x=-23.7+r*Math.cos(a),z=-3+r*Math.sin(a),h=3.7+(j%3)*.47;
+ for(let k=0;k<7;k++){let t=k/7;ball(-23.7+(x+23.7)*t,2.35+(h-2.35)*t,-3+(z+3)*t,.16,.23,.16,walnut)}
+ ball(x,h,z,1.51,1.13,1.48,['#748561','#97a773','#687e59','#91a079'][j%4])}
+ box(-23,.08,2.2,8.7,.16,2.1,limestone,0,true);box(-23,.175,2.2,8.4,.045,1.82,'#71ada9');
+ for(let i=0;i<14;i++)box(-26.75+i*.56,.205,2+.29*Math.sin(i),.32,.009,.028,'#a5c8b9');
+ // Breakfast banquette, lounge seating and artists' workstations.
+ function table(x,z,w,d){box(x,.8,z,w,.12,d,oak,0,true);for(const dx of [-1,1])for(const dz of [-1,1])box(x+dx*w*.39,.37,z+dz*d*.36,.09,.74,.09,walnut)}
+ table(-23,-16.4,4,1.45);for(const x of [-24.35,-23,-21.65])for(const z of [-17.55,-15.25])stool(x,0,z,.63,.56);
+ for(const z of [-6.6,1.9]){box(-36,.34,z,3.5,.52,1.13,oak,0,true);box(-36,.64,z,3.44,.17,1.07,'#e7d7be');box(-36,.91,z+(z<0?-.48:.48),3.5,.56,.18,'#a89e87')}
+ box(-36,.035,-2.2,5.7,.065,7.2,'#c4aa83');cyl(-36,.27,-2.2,.5,.54,walnut);cyl(-36,.59,-2.2,.89,.10,limestone);
+ box(-39.8,1.9,-2.3,.25,3.15,5.7,'#b5a58b');box(-39.62,1.04,-2.3,.13,.64,3.45,bronze);
+ for(const x of [-24,-20.5]){for(const off of [-.44,.44])box(x+off,.83,10.65,.09,1.66,.12,oak);box(x,1.46,10.64,1.25,1.38,.09,walnut);box(x,1.46,10.56,1.16,1.28,.05,'#efe0bd');ball(x+.18,1.62,10.51,.22,.26,.035,'#c98665');box(x,1.16,10.50,1.09,.26,.045,leaf);box(x,.76,10.57,1.44,.09,.28,oak)}
+ table(-28.2,11,2.65,.95);foliage(-38,0,4,1.35);foliage(-16,0,-14,1.3);
+}
+
+// The musicians' stair rises along the west wall. Its upper landing is flush with the gallery.
+function palaceFloor(x,z,old){
+ if(old<4.1||x< -12.8||x>5.15||z<15||z>25.8)return undefined;
+ if(x>=-11.8&&x<=-9.8&&z>=16&&z<=21.8)return 4.5+(z-16)*3.35/5.8;
+ if(z>=21.8&&old>7.48)return 7.85;
+ return 4.5;
+}
+{
+ const stone='#dfcfaf',trim='#f0e1c5',gold='#ad884b',iron='#414844',red='#924f48',oak='#87694c';
+ function b(x,y,z,w,h,d,c,solid=false){box(x,y,z,w,h,d,c);if(solid)obstacles.push({x,z,w,d,a:0,low:y-h/2,high:y+h/2})}
+ function pillar(x,z,base,h,r){cyl(x,base+.16,z,r*1.48,.32,stone);cyl(x,base+h/2,z,r,h-.27,trim);cyl(x,base+h-.16,z,r*1.47,.32,stone)}
+ function arch(x,z,y,r,band,d){
+ for(let j=0;j<18;j++){const p=(i,rr,zz)=>[x+rr*Math.cos(Math.PI*i/18),y+rr*Math.sin(Math.PI*i/18),zz];const quad=(a,b,c,e)=>{EstateRender.face(a,b,c,stone);EstateRender.face(a,c,e,stone)};
+ for(const zz of [z-d/2,z+d/2])quad(p(j,r,zz),p(j+1,r,zz),p(j+1,r+band,zz),p(j,r+band,zz));
+ for(const rr of [r,r+band])quad(p(j,rr,z-d/2),p(j+1,rr,z-d/2),p(j+1,rr,z+d/2),p(j,rr,z+d/2))}
+ }
+ // Gate lodges, open wrought-iron leaves, and an axial avenue.
+ b(12,-.943,69.5,50,.36,25,'#96a17a');b(12,-.736,69.2,5,.052,26.4,'#d7c7a8');
+ for(const sign of [-1,1]){let gx=12+sign*4;
+ b(gx,1.43,73,1.02,4.36,1.02,stone,true);b(gx,3.7,73,1.39,.22,1.39,trim);cyl(gx,3.99,73,.29,.4,gold);ball(gx,4.35,73,.32,.41,.32,trim);
+ for(let i=0;i<14;i++){let zz=72.9-i*.22;b(gx-sign*.45,1.04,zz,.055,3.45+i*.025,.055,iron);ball(gx-sign*.45,2.84+i*.012,zz,.069,.14,.069,gold)}
+ for(const y of [.04,1.9,2.52])b(gx-sign*.45,y,71.45,.09,.085,3.13,iron);
+ const lx=12+sign*8.4;b(lx,.88,72,4.5,3.24,3.7,stone,true);b(lx,2.62,72,4.84,.26,4.04,trim);b(lx,2.88,72,4.47,.29,3.69,'#746e60');b(lx,1.02,73.87,1.4,1.59,.08,oak);b(lx,1.02,73.94,1.19,1.39,.06,'#869899');
+ for(const z of [43,48,53,58,63,68]){const x=12+sign*5.9;cyl(x,-.21,z,.12,1.09,oak);ball(x,1.34,z,.65,2.14,.65,'#566e50');ball(x,2.72,z,.39,1.39,.4,'#607a55')}
+ const fx=12+sign*10.3;cyl(fx,-.49,42,2.58,.51,stone);cyl(fx,-.20,42,2.35,.10,'#74aca4');cyl(fx,.22,42,.32,.81,trim);cyl(fx,.68,42,.9,.16,stone);cyl(fx,.91,42,.085,.4,'#a1d3c8');
+ for(const zz of [47,56]){for(const dz of [-1.64,1.64])b(fx,-.39,zz+dz,5.15,.48,.35,'#687b51');for(const dx of [-2.4,2.4])b(fx+dx,-.39,zz,.35,.48,3.05,'#687b51');for(let k=0;k<10;k++)ball(fx-1.9+(k%5)*.93,-.43,zz+(k<5?-.54:.54),.31,.23,.32,k%2?'#cfa291':'#c8b17f')}
+ }
+ // Arcaded frontage with a raised central pediment.
+ for(const [x,r] of [[6.8,1.35],[12,2.22],[17.2,1.35]]){for(const s of [-1,1])pillar(x+s*(r+.15),28.05,-.80,2.95,.19);arch(x,28.05,2.15,r,.28,.39)}
+ for(const x of [9.5,14.5])pillar(x,23.44,4.5,3.28,.22);
+ const tri=EstateRender.face;tri([8.55,7.84,23.56],[15.45,7.84,23.56],[12,9.16,23.56],stone);b(12,7.81,23.55,7.2,.17,.45,trim);ball(12,8.27,23.6,.38,.41,.09,gold);
+ // Double-height ballroom occupies the upper west reception wing.
+ b(-3.9,4.38,20.4,17.8,.24,10.8,oak);b(-3.9,11.73,20.4,18.35,.35,11.4,trim);
+ for(const [x,z,w,d] of [[-12.85,20.4,.19,10.8],[-3.9,15,17.8,.19],[-3.9,25.8,17.8,.19],[5,24.4,.17,2.8]])b(x,8.08,z,w,7.16,d,stone,true);
+ b(4.99,9.95,19,.18,3.55,8,stone);
+ for(const z of [15.15,25.62])for(const x of [-10,-6,-2,2]){
+ b(x,8.63,z,2.3,3.7,.12,gold);b(x,8.65,z+(z>20?-.08:.08),2.12,3.46,.09,'#99aaa4');
+ b(x,8.65,z+(z>20?-.15:.15),.095,3.5,.06,trim);b(x,8.78,z+(z>20?-.15:.15),2.15,.08,.06,trim);
+ pillar(x-1.72,z+(z>20?-.3:.3),4.5,6.84,.18)}
+ for(const y of [5.4,10.79,11.28])for(const z of [15.15,25.65])b(-3.9,y,z,17.75,.12,.28,trim);
+ b(-2.1,4.508,18.85,11.5,.016,5.7,'#b18761');for(const x of [-7.67,3.47])b(x,4.526,18.85,.09,.014,5.46,gold);for(const z of [16.15,21.55])b(-2.1,4.526,z,11.2,.014,.085,gold);
+ for(const x of [-6,.7]){cyl(x,10.87,18.85,.045,1.52,gold);for(let k=0;k<2;k++){const r=k?.48:.88,y=9.94-k*.41;cyl(x,y,18.85,r,.07,gold);for(let j=0;j<9;j++){const a=j*.698;ball(x+r*Math.cos(a),y+.14,18.85+r*Math.sin(a),.075,.18,.075,'#ffe8aa')}}}
+ b(-3.9,7.71,23.8,17.8,.28,4.0,oak);
+ for(const [l,r] of [[-12.8,-11.85],[-9.75,4.95]]){b((l+r)/2,8.85,21.82,r-l,.11,.12,gold,true);for(let x=l;x<=r;x+=.46)b(x,8.33,21.82,.08,1,.08,trim)}
+ for(let i=0;i<22;i++){const z=16+(i+.5)*5.8/22,y=4.5+(i+1)*3.35/22;b(-10.8,y-.12,z,2,.24,5.8/22,stone);for(const x of [-11.78,-9.82]){b(x,y+.5,z,.06,1,.06,oak);b(x,y+1,z,.085,.09,5.8/22,gold,true)}}
+ for(const x of [-6,-3,0]){stool(x,7.85,24.1,.65,.52);b(x,8.51,23.44,.045,1.32,.045,iron);b(x,9.11,23.44,.62,.39,.07,oak)}
+}
+
+// A continuous east stair gallery turns west behind the north wing and opens onto the canopy walk.
+function privateLevel(x,z){
+ if(x>=32.55&&x<=36.2&&z>=-29.5&&z<=-3)return 3.6;
+ if(x>=-2.9&&x<=-.9&&z>=-25.85&&z<=-23.60)return 3.6;
+ if(x>=-17.4&&x<=36.2&&z>=-29.5&&z<=-25.7)return 3.6;
+ if(x>=-17.4&&x<=-14&&z>=-25.7&&z<=-18.5)return 3.6;
+ if(x>=-25.8&&x<=-17.35&&z>=-8.85&&z<=-6.95)return Math.max(0,Math.min(3.6,(x+25.8)*3.6/8.4));
+ return undefined;
+}
+{
+ const gold='#b99954',ivory='#e6d8bb',red='#6b7d6b',oak='#735343',sage='#748468',ink='#454540';
+ function b(x,y,z,w,h,d,c,solid=false){box(x,y,z,w,h,d,c);if(solid)obstacles.push({x,z,w,d,a:0,low:y-h/2,high:y+h/2})}
+ function deck(l,r,n,s,y,c){b((l+r)/2,y-.14,(n+s)/2,r-l,.28,s-n,c)}
+ function panel(x,z,y,w,d){b(x,y+1.95,z,w,3.9,d,red,true);for(const h of [.13,.91,3.42,3.78])b(x,y+h,z,w+.035,.08,d+.035,h>.8?gold:oak)}
+ function pier(x,z,y){b(x,y+.15,z,.49,.30,.51,ivory);b(x,y+1.85,z,.33,3.4,.35,ivory);b(x,y+3.53,z,.52,.21,.55,gold)}
+ // Portraits composed as framed bas-reliefs. Each sitter has a distinct profile, costume and insignia.
+ function portrait(x,z,y,id,turned=false){
+ const col=['#853f44','#476069','#777059','#645574'][id%4],skin=['#cca484','#9e755b','#d4b699','#b98c70'][id%4],hair=['#51463e','#6b5144','#a39982','#453a34'][id%4];
+ const P=(u,v,t)=>turned?[x+t,y+v,z+u]:[x+u,y+v,z+t];
+ const rect=(u,v,t,w,h,d,c)=>{const p=P(u,v,t);b(...p,turned?d:w,h,turned?w:d,c)};
+ const oval=(u,v,t,w,h,d,c)=>{const p=P(u,v,t);ball(...p,turned?d:w,h,turned?w:d,c)};
+ function poly(points,t,c){for(let j=1;j<points.length-1;j++)EstateRender.face(P(...points[0],t),P(...points[j],t),P(...points[j+1],t),c)}
+ rect(0,0,0,1.97,2.55,.1,oak);rect(0,0,.065,1.86,2.44,.07,gold);rect(0,0,.112,1.65,2.22,.035,'#333d36');oval(0,.02,.14,.73,1.01,.018,'#666b56');
+ const flip=id%2?1:-1,shape=(pts,t,c)=>poly(pts.map(([u,v])=>[u*flip,v]),t,c);
+ oval(-.07*flip,.35,.18,.245,.34,.045,hair);
+ shape([[-.14,.52],[.12,.56],[.19,.43],[.18,.34],[.29,.21],[.19,.20],[.17,.04],[.06,-.02],[.05,-.18],[-.19,-.13],[-.14,.11]],.239,skin);
+ shape([[-.15,-.07],[.07,-.10],[.27,-.23],[.48,-.44],[.6,-.77],[.39,-.91],[-.44,-.91],[-.61,-.72],[-.46,-.31]],.245,col);
+ shape([[-.23,-.08],[.09,-.12],[.2,-.2],[.03,-.31],[-.24,-.16]],.256,ivory);
+ shape([[-.33,-.18],[-.22,-.13],[.37,-.78],[.25,-.85]],.26,gold);
+ oval(.115*flip,.35,.25,.027,.015,.008,ink);oval(.20*flip,-.44,.275,.069,.085,.01,gold);
+ for(let j=0;j<5;j++)oval((-.2+j*.075)*flip,.62+.04*Math.sin(j),.23,.055,.058,.021,id%3===0?gold:hair);
+ rect(0,-1.39,.12,.57,.13,.06,gold);
+ }
+ deck(32.55,36.2,-25.7,-3,3.6,ivory);panel(32.55,-14.35,3.6,.15,22.7);deck(32.42,36.33,-25.7,-3,7.62,oak);
+ deck(-2.95,-.85,-25.8,-24,3.6,ivory);deck(-3.06,-.74,-25.8,-24,7.21,ivory);
+ for(const x of [-2.96,-.84])panel(x,-24.83,3.6,.1,1.74);
+ for(let i=0;i<4;i++){let z=-6-i*5;portrait(32.67,z,5.67,i,true);pier(32.82,z-2.18,3.6)}
+ deck(-17.4,36.2,-29.5,-25.7,3.6,'#c9b496');deck(-17.52,36.35,-29.62,-25.6,7.66,oak);
+ panel(9.4,-29.5,3.6,53.6,.16);panel(36.2,-27.6,3.6,.16,3.8);panel(-17.4,-27.6,3.6,.16,3.8);
+ for(let i=0;i<10;i++){let x=-14.6+i*5.25;portrait(x,-29.35,5.7,i);pier(x+2.33,-29.2,3.6);b(x,3.625,-27.55,5.24,.045,1.56,red);
+ for(const z of [-28.27,-26.83])b(x,3.657,z,5.24,.022,.045,gold);
+ b(x,7.4,-27.6,.22,.22,3.8,ivory);cyl(x,7.1,-27.6,.032,.49,gold);ball(x,6.78,-27.6,.15,.20,.15,'#ffe5b2')}
+ b(-8.48,4.09,-25.7,11.04,.98,.17,ivory,true);b(15.83,4.09,-25.7,33.34,.98,.17,ivory,true);for(let x=-13.8;x<32.55;x+=3.4)pier(x,-25.7,3.6);
+ deck(-17.4,-14,-25.7,-18.6,3.6,ivory);for(const x of [-17.35,-14.05])b(x,4.14,-22.1,.13,1.08,7.1,ivory,true);
+ // Garden stair descends west, alongside the reflecting pool and courtyard tree.
+ for(let i=0;i<24;i++){const x=-25.8+(i+.5)*.35,y=(i+1)*.15;b(x,y-.12,-7.9,.35,.24,1.9,ivory);
+ for(const z of [-8.81,-6.99]){b(x,y+.96,z,.35,.09,.08,gold,true);if(i%2===0)b(x,y+.47,z,.06,.94,.06,oak)}}
+ for(const x of [-27,-20]){cyl(x,.28,2.2,.47,.20,ivory);cyl(x,.63,2.2,.15,.55,gold);cyl(x,.97,2.2,.46,.15,ivory);ball(x,1.19,2.2,.073,.22,.073,'#a2d5ce')}
+ for(const x of [-29.2,-17.55])for(const z of [-9.25,4.25]){cyl(x,.17,z,.4,.34,ivory);cyl(x,1.59,z,.24,2.84,ivory);cyl(x,3.04,z,.39,.19,gold)}
+ for(const z of [-5.8,.1]){b(-23.6,.18,z,6.4,.30,.28,sage);for(let i=0;i<14;i++)ball(-26.52+i*.45,.39,z,.16,.14,.16,i%3?'#c7888a':'#dbc0a3')}
+ for(const x of [-28.45,-18.5]){b(x,.026,-2.5,.09,.04,9.3,gold);b(x,.023,-2.5,.28,.03,9.4,oak)}
+}
+
+// State apartments are entered directly from the principal gallery at its original floor height.
+function stateRoom(x,z){if(x<36.2||x>50||z< -29.5||z> -3)return '';return z>-12?'绿绘客厅':z>-20.5?'白金会见厅':'蓝绘国事餐厅'}
+{
+ const stone='#dcd6c8',white='#f1e9d8',shadow='#afa89a',gilt='#bfa16b',glass='#788b92',ebony='#50483e';
+ function b(x,y,z,w,h,d,c,solid=false){box(x,y,z,w,h,d,c);if(solid)obstacles.push({x,z,w,d,a:0,low:y-h/2,high:y+h/2})}
+ function windowBay(x,z,y,w,h,side=false,dir=1){
+ const panel=(u,v,t,a,k,d,c)=>b(x+(side?dir*t:u),y+v,z+(side?u:dir*t),side?d:a,k,side?a:d,c);
+ panel(0,0,0,w+.24,h+.25,.13,shadow);panel(0,0,.085,w+.11,h+.12,.075,white);panel(0,0,.14,w-.12,h-.14,.055,glass);
+ panel(0,0,.18,.065,h-.12,.05,white);for(const f of [-.19,.18])panel(0,h*f,.18,w-.11,.06,.05,white);
+ panel(0,-h/2-.12,.04,w+.42,.15,.37,white);panel(0,h/2+.16,.05,w+.46,.20,.32,stone);
+ }
+ // A continuous ashlar base and level parapet conceal the stair gallery's former stepped silhouette.
+ for(const x of [32.39,36.38]){const segments=x>36?[[ -3,15]]:[[-25.7,15]];
+ for(const [n,s] of segments){
+ b(x,3.94,(n+s)/2,.17,7.88,s-n,stone,true);for(const y of [.52,3.55,7.66,8.08])b(x,y,(n+s)/2,.34,.17,s-n+.06,white);
+ for(let z=n+1.65;z<s-.95;z+=3.55){const dir=x>36?1:-1;for(const h of [1.68,5.72])windowBay(x+dir*.14,z,h,h>4?1.47:1.25,h>4?2.63:1.9,true,dir);
+ b(x+dir*.13,4,z+1.6,.24,7.45,.29,white);
+ }
+ }}
+ b(34.38,8.10,-5.35,4.18,.27,40.7,stone);
+ // Grounded north gallery facade and its two terminal pavilions.
+ b(9.38,3.95,-29.71,53.7,7.9,.2,stone,true);b(9.38,3.86,-25.52,46.0,.32,.32,white);
+ b(9.2,1.7,-25.61,46.5,3.4,.16,stone,true);
+ for(const y of [.5,3.6,7.6,8.02])b(9.38,y,-29.84,54,.19,.36,white);
+ for(let x=-15.4;x<35;x+=3.55){for(const y of [1.55,5.7]){b(x,y,-29.89,1.55,2.18,.13,glass);b(x,y,-29.98,.08,2.18,.07,white);b(x,y,-29.98,1.55,.075,.07,white);b(x,y-1.17,-29.93,1.9,.14,.29,white)}}
+ // Three new rooms form a continuous suite with aligned doors.
+ b(43.1,1.71,-16.25,13.8,3.78,26.5,stone,true);b(43.1,8.56,-16.25,14.25,.32,27,white);
+ function wallX(x,n,s,c){b(x,6.04,(n+s)/2,.2,4.88,s-n,c,true)}
+ function wallZ(l,r,z,c){b((l+r)/2,6.04,z,r-l,4.88,.19,c,true)}
+ wallX(50,-29.5,-3,stone);wallZ(36.2,50,-29.5,stone);wallZ(36.2,50,-3,stone);
+ for(const [n,s] of [[-29.5,-25.7],[-25.7,-24.35],[-22.05,-9.05],[-6.75,-3]])wallX(36.2,n,s,stone);
+ for(const z of [-20.5,-12]){wallZ(36.2,42,z,stone);wallZ(44.4,50,z,stone);b(43.2,7.75,z,2.4,1.46,.19,white)}
+ function frame(x,z,y,w,h,c,side=false){
+ const piece=(u,v,t,a,k,d,col)=>b(x+(side?t:u),y+v,z+(side?u:t),side?d:a,k,side?a:d,col);
+ piece(0,0,0,w,h,.09,c);for(const k of [-1,1]){piece(k*(w/2-.09),0,.068,.052,h-.15,.05,gilt);piece(0,k*(h/2-.09),.068,w-.15,.052,.05,gilt)}
+ }
+ function chandelier(x,z,ceiling,size){cyl(x,ceiling-.24,z,.36*size,.09,gilt);cyl(x,ceiling-.53,z,.028,.55,gilt);
+ for(let i=0;i<8;i++){const a=i*Math.PI/4,xx=x+Math.cos(a)*.46*size,zz=z+Math.sin(a)*.46*size;
+ box((x+xx)/2,ceiling-.89,(z+zz)/2,.5*size,.045,.045,gilt,-a);cyl(xx,ceiling-.8,zz,.052,.22,white,8);ball(xx,ceiling-.65,zz,.055,.09,.055,'#ffe8b2');ball(xx,ceiling-1,zz,.068,.13,.068,'#cfdbda')}
+ ball(x,ceiling-.91,z,.19,.31,.19,'#d2d8cf')}
+ const silk=['#71816a','#e0d8c3','#688394'];
+ for(const [i,z] of [-7.5,-16.25,-25].entries()){
+ const tone=silk[i];b(43.1,3.619,z,12.9,.038,7.8,'#9b7658');b(43.1,3.651,z,8.2,.023,5.66,tone);for(const x of [39.13,47.07])b(x,3.668,z,.075,.012,5.49,gilt);
+ chandelier(43.2,z,8.42,1.8);
+ for(const zz of [z-2.03,z+2.03]){frame(49.81,zz,6.09,3.65,3.72,tone,true);windowBay(50.19,zz,5.95,1.6,2.7,true);
+ b(49.64,6.06,zz,.15,2.42,1.49,white);b(49.53,6.05,zz,.055,2.25,1.32,glass);b(49.48,6.05,zz,.04,2.24,.06,white);
+ for(const off of [-.83,.83]){b(49.54,6.11,zz+off,.22,2.77,.36,tone);b(49.48,5.93,zz+off,.26,.09,.38,gilt)}}
+ for(const dx of [-1,1]){const x=43.2+dx*4.1;b(x,4.02,z,1.04,.28,.86,gilt,true);b(x,4.23,z,1.05,.19,.89,tone);b(x,4.66,z+.37,1.06,.77,.16,tone);for(const k of [-1,1])b(x+k*.53,4.42,z,.09,.13,.83,gilt)}
+ for(const wall of [z-(i===1?4.25:4.45),z+(i===1?4.25:4.45)]){
+ const sign=wall<z?1:-1;
+ for(const x of [38.65,47.6]){const zz=wall+sign*.22;b(x,6.08,zz,3.82,4.03,.13,tone);
+ for(const off of [-1.68,1.68])b(x+off,6.08,zz+sign*.11,.07,3.72,.07,gilt);
+ for(const yy of [4.25,7.91])b(x,yy,zz+sign*.11,3.45,.08,.07,gilt);
+ b(x,6.24,zz+sign*.14,1.62,2.30,.10,gilt);b(x,6.25,zz+sign*.215,1.43,2.1,.07,i===1?'#b6c4c2':'#685b50');
+ if(i!==1){ball(x,6.5,zz+sign*.28,.31,.39,.07,'#c2a38a');ball(x,5.82,zz+sign*.28,.52,.37,.07,i===2?'#435b71':'#665447')}
+ b(x,4.03,zz+sign*.2,3.74,.14,.28,white);
+ }}
+ for(const sign of [-1,1]){b(43.1,8.29,z+sign*3.48,12.9,.14,.13,gilt);b(43.1+sign*6.4,8.29,z,.13,.14,7.03,gilt)}
+ if(i===2){b(46.7,4.39,z,1.8,.16,4.8,'#77543e',true);for(const dz of [-1.65,1.65])b(46.7,3.99,z+dz,1.21,.78,.20,gilt);for(let j=0;j<4;j++)cyl(46.67,4.5,z-1.54+j,.21,.026,white)}
+ }
+ // Stone window rhythms, band courses and parapets replace the garden-facing gables.
+ for(const [l,r,z] of [[-9.5,3,34],[19,34,30],[5,19,23]]){
+ const mid=(l+r)/2,w=r-l;b(mid,8.36,z+.06,w+.40,1.05,.38,stone);b(mid,8.96,z+.09,w+.68,.20,.50,white);
+ for(const y of [4.17,7.58,7.86])b(mid,y,z+.17,w+.5,.17,.45,white);
+ const count=4;for(let i=0;i<count;i++){const x=l+(i+.5)*w/count;if(z===23&&Math.abs(x-12)<2.5)continue;
+ b(x,6.08,z+.12,w/count-.11,3.02,.22,stone);windowBay(x,z+.32,6.09,1.55,2.28);
+ b(x,8.44,z+.28,1.28,.42,.07,shadow);for(let j=-2;j<=2;j++)b(x+j*.24,8.45,z+.34,.09,.38,.08,white)}
+ }
+ // Reception suites, private rooms and service wings share cornices, framed wall panels and ceiling roses.
+ const rooms=[
+ [4.9,-1.8,5.65,6,5,'#80928c'],[-5,-4,3.15,6.4,4.8,'#8a9b83'],[-7,4.6,3.15,4.4,4,'#a28a90'],[-2,2,3.15,2.7,2.4,stone],[-2,6,3.15,2.6,2.5,'#8caaa3'],[5,11.7,3.15,6.8,4,'#806368'],
+ [-10.4,-21,3.49,4.7,3.6,'#987b69'],[-3.5,-21,3.49,4,3.5,'#8e9a88'],[-10.5,-13,3.49,4.7,3.6,'#a68c72'],[-3.4,-13,3.49,4.6,3.5,'#8e9a8a'],
+ [-10.5,-21,7.04,4.8,3.8,'#858b72'],[-3.4,-21,7.04,4.6,3.8,'#849594'],[-10.5,-12.8,7.04,4.6,3.5,'#ae9391'],[-3.5,-12.8,7.04,4.6,3.5,'#b8a889'],
+ [12,19,4.3,3.7,5,'#987d76'],[-8.5,20.6,3.55,6,7,'#947a69'],[.5,21,3.55,5,6,'#818f75'],[26.5,18.6,3.52,9,4,'#78896d'],[26.4,26.1,3.52,9,5,'#9a8491'],[-3.5,30,4.18,8,5.5,stone],
+ [12,19.5,7.68,4,4,'#b2a078'],[-3,30,7.65,8,5,'#829387'],[26.5,23,7.65,9,7,'#8796a1'],[-36,-2,3.15,5.8,9,'#9c9984'],[-23,-16.2,3.15,10,5,'#a89570'],[-23,10,3.15,10,4,'#929e91']];
+ for(const [x,z,top,w,d,c] of rooms){b(x,top-.035,z,w,.07,d,'#e6dfcd');for(const sign of [-1,1]){b(x+sign*(w/2-.16),top-.086,z,.095,.07,d-.20,gilt);b(x,top-.086,z+sign*(d/2-.16),w-.20,.07,.095,gilt)}
+ cyl(x,top-.115,z,.44,.11,c,24);cyl(x,top-.19,z,.28,.065,gilt,24)}
+ // Formal silk panels sit on existing solid wall segments, clear of each doorway.
+ for(const [x,y,z,w,c] of [[-7.2,1.9,7.82,4.6,'#aaa09b'],[-3.5,1.9,-23.78,5.6,'#97a18c'],[-10.4,5.7,-23.75,5.4,'#778774'],[-3.5,5.5,-10.19,4.2,'#a4a28d'],[1.8,1.8,25.78,4.5,'#8f9984'],[-8.5,1.85,25.78,6.2,'#9f8c78'],[28.4,1.93,29.79,5.1,'#9caaa5'],[-36.1,1.73,12.78,5.2,'#a69c83'],[-23.6,1.72,-19.78,6,'#a49b83']]){
+ for(const sign of [-1,1])frame(x+sign*w*.24,z,y,w*.45,2.23,c)}
+}
+
+{
+ const marble='#e4d9c5',bronze='#ab8956',cream='#f0e5ce',oak='#705340';
+ // Return walls meet both wings, including the otherwise exposed underside and staircase end.
+ for(const z of [-3,15]){box(34.39,3.78,z,3.88,8.76,.26,marble,0,true);for(const y of [.4,3.54,7.68,8.08])box(34.39,y,z+(z>0?.16:-.16),4.11,.16,.28,cream)}
+ box(34.39,1.46,6,3.82,4.12,17.8,marble,0,true);box(34.39,5.92,6,3.82,4.81,17.8,marble,0,true);
+ // A founded stone socle runs uninterrupted below the architecture on the sloping lawn.
+ for(const [l,r,z] of [[3,8.9,26.6],[15.1,19,26.6],[-13,3,26],[19,34,33.1]])box((l+r)/2,-.39,z,r-l,.84,.42,marble);
+ // Fit wall treatments to existing masonry rather than placing furniture in circulation routes.
+ const walls=obstacles.filter(o=>o.a===0&&Math.min(o.w,o.d)<.33&&Math.max(o.w,o.d)>1.35);
+ const suites=[
+ [5,-1,0,5.55,10,18,'#857746'],[-5,-5,0,3.14,10,10,'#667c63'],[-7,4,0,3.14,6,8,'#986a75'],[-2,2,0,3.14,4,4,'#927e60'],[-2,6,0,3.14,4,4,'#72938d'],[5,11.5,0,3.14,10,7,'#854c55'],
+ [-10.5,-21,0,3.45,7,6,'#967653'],[-3.5,-21,0,3.45,7,6,'#819078'],[-10.5,-13,0,3.45,7,6,'#867447'],[-3.5,-13,0,3.45,7,6,'#796e84'],
+ [-10.5,-21,3.6,3.42,7,6,'#61745b'],[-3.5,-21,3.6,3.42,7,6,'#667b85'],[-10.5,-13,3.6,3.42,7,6,'#9c7783'],[-3.5,-13,3.6,3.42,7,6,'#a59270'],
+ [12,19,0,4.23,14,8,'#844950'],[-8.5,20.5,0,3.52,9,11,'#88515c'],[.5,20.5,0,3.52,9,11,'#526f61'],[26.5,18.5,0,3.52,15,7,'#597461'],[26.5,26,0,3.52,15,8,'#768897'],[-3.25,30,0,3.52,12.5,8,'#8b887c'],
+ [12,19,4.5,3.18,14,8,'#a2926b'],[-3.25,30,4.5,3.15,12.5,8,'#737f6e'],[26.5,22.5,4.5,3.15,15,15,'#708292'],
+ [-36,-3.5,0,3.13,8,33,'#747e68'],[-23,-16,0,3.13,18,8,'#a49165'],[-23,10,0,3.13,18,6,'#7b8983'],
+ [-3.9,20.4,4.5,7,17.8,10.8,'#954d56'],[43,-7.5,3.6,4.65,13.8,9,'#62765a'],[43,-16.25,3.6,4.65,13.8,8.5,'#b6aa8a'],[43,-25,3.6,4.65,13.8,9,'#657b90']];
+ for(const [cx,cz,f,h,w,d,color] of suites){
+  for(const ob of walls){if(f+1.55<=(ob.low??-1)||f+1.55>=(ob.high??3.2))continue;
+   const side=ob.w<ob.d,lateral=side?ob.x:ob.z,centre=side?cx:cz,span=side?w:d;
+   if(Math.abs(Math.abs(lateral-centre)-span/2)>.24)continue;
+   const inward=Math.sign(centre-lateral),along=side?ob.z:ob.x,axis=side?cz:cx,len=side?ob.d:ob.w,extent=side?d:w;
+   const lo=Math.max(along-len/2,axis-extent/2)+.10,hi=Math.min(along+len/2,axis+extent/2)-.10;
+   if(hi-lo<1.34)continue;
+   const plane=lateral+inward*((side?ob.w:ob.d)/2+.032);
+   function trim(u,y,width,height,depth,offset,c){box(side?plane+inward*offset:u,f+y,side?u:plane+inward*offset,side?depth:width,height,side?width:depth,c)}
+   const mid=(lo+hi)/2,innerHeight=Math.min(h-.83,4.6),n=Math.max(1,Math.round((hi-lo)/2.45)),pitch=(hi-lo)/n;
+   trim(mid,.43,hi-lo,.83,.052,0,marble);trim(mid,.85,hi-lo,.10,.09,.04,cream);trim(mid,.11,hi-lo,.17,.10,.045,oak);
+   for(let k=0;k<n;k++){const u=lo+(k+.5)*pitch,ww=pitch-.13,hh=innerHeight-.24,y=.94+hh/2;
+    trim(u,y,ww,hh,.045,.008,color);
+    for(const sign of [-1,1]){trim(u+sign*(ww/2-.11),y,.044,hh-.18,.032,.054,bronze);trim(u,y+sign*(hh/2-.10),ww-.17,.042,.032,.054,bronze)}
+    trim(u,.44,ww-.23,.46,.029,.047,'#c9bca6');trim(u,.44,ww-.34,.35,.026,.07,marble);
+   }
+   trim(mid,h-.12,hi-lo,.17,.14,.07,cream);
+  }
+  // Marquetry runners edged in brass, with a central woven medallion.
+  const rw=Math.min(w*.49,4),rd=Math.min(d*.52,6.4),y=f+.086;
+  box(cx,y,cz,rw,.022,rd,color);for(const sign of [-1,1]){box(cx+sign*(rw/2-.09),y+.016,cz,.038,.014,rd-.12,bronze);box(cx,y+.016,cz+sign*(rd/2-.09),rw-.13,.014,.038,bronze)}
+  cyl(cx,y+.021,cz,Math.min(rw*.22,.65),.013,bronze,24);cyl(cx,y+.035,cz,Math.min(rw*.19,.56),.013,color,24);
+ }
+ // Tester beds with turned posts, silk head curtains, a gilt cornice and bedside lamps.
+ for(const [x,z,f,w,d,c] of [[-7.13,5.42,0,2.55,3.03,'#935f70'],[-11,-12.1,3.6,3.07,2.76,'#738778'],[31,25.7,0,2.65,3.14,'#77889c']]){
+ const top=f+2.56;for(const sign of [-1,1])for(const end of [-1,1]){
+ const xx=x+sign*w/2,zz=z+end*d/2;cyl(xx,f+1.29,zz,.046,2.58,bronze,12);ball(xx,top+.09,zz,.082,.13,.082,bronze);
+ if(end===1){for(let j=0;j<4;j++)cyl(xx-sign*j*.078,f+1.68,zz,.075,1.71,c,12);box(xx-sign*.12,f+1.32,zz,.36,.08,.16,bronze)}}
+ box(x,top,z,w+.22,.10,d+.20,cream);for(const end of [-1,1]){box(x,top-.11,z+end*d/2,w+.19,.19,.12,c);box(x,top-.22,z+end*d/2,w+.2,.034,.13,bronze)}
+ }
+ // Ceiling fixtures are sized to clear the eye line, even in the smaller chambers.
+ for(const [cx,cz,f,h,w,d,color] of suites){if(h>6||cx===43||cx===12&&cz===19)continue;const y=f+h-.23,r=Math.min(w*.097,.50);
+ cyl(cx,y-.15,cz,.025,.3,bronze,10);cyl(cx,y-.34,cz,r*.68,.055,bronze,18);
+ for(let k=0;k<6;k++){const a=k*Math.PI/3,xx=cx+Math.cos(a)*r,zz=cz+Math.sin(a)*r;box((cx+xx)/2,y-.33,(cz+zz)/2,r,.035,.035,bronze,-a);ball(xx,y-.25,zz,.058,.10,.058,'#ffe8bd');ball(xx,y-.44,zz,.039,.075,.039,'#c8d9d3')}
+ }
+
+}
+
 const $=id=>document.getElementById(id),world=$('scene'),panel=$('panel'),touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;
-let ground=-.75,px=12,pz=54,yaw=0,pitch=.09,active=false,drag=null,joyId=null,jx=0,jz=0,then=0,lastPlace='',locked=false;
+let ground=-.75,px=12,pz=80,yaw=0,pitch=.09,active=false,drag=null,joyId=null,jx=0,jz=0,then=0,lastPlace='',locked=false;
 const keys=new Set();if(touch){document.body.classList.add('touch');$('hints').textContent='左侧摇杆行走　·　滑动屏幕环顾'}
-function place(x,z){if(ground>=3.4&&ground<4.9&&x>9.8&&z<15)return '二楼 · 东侧观景廊';if(ground>4.4&&z>=15)return z>=23&&x>=3&&x<=19?'二楼 · 前庭大阳台':x<3?'二楼 · 车库楼上休闲厅':x>=19?'二楼 · 客房翼起居室':'二楼 · 中央会客厅';if(x>=-9.5&&x<=3&&z>=26&&z<=34)return '花园车库';if(x>=19&&x<=34&&z>=15&&z<=33.3)return z<22?'花园图书馆':z<=30?'露台客房':'客房露台';if(x>=3&&x<=19&&z>=23&&z<=26.75&&Math.abs(x-12)>3.2)return '前庭檐廊';if(z>15&&z<26&&x>=-13&&x<5)return x< -4?'宴会餐厅':'台球会所';if(z>23&&z<=29&&x>8.8&&x<15.2)return '正门门廊';if(z>=23)return '前庭花园';if(z>=15&&x>=5&&x<=19)return '入户大厅';if(z>=5&&z<15&&x>=10&&x<=14)return '迎宾长廊';if(x>25||x>10&& (z< -10||z>12))return '观邸草坪';if(z<-10)return (Math.round(ground/rise)+1)+'F · '+wingName(x,z,ground);if(x>10)return '泳池露台';if(z>8)return '私人影院';if(x>=0)return '挑高客厅';if(z<0)return '厨房餐厅';if(x< -4)return '主卧';return z<4?'衣帽间':'主浴室'}
+function place(x,z){if(Math.abs(ground-3.6)<.37&&stateRoom(x,z))return stateRoom(x,z);if(privateLevel(x,z)!==undefined&&Math.abs(ground-privateLevel(x,z))<.37)return z>-10&&x<0?'王室私园 · 礼阶':x< -14&&z> -26?'树冠观景廊入口':'王室肖像长廊';if(z>72)return '皇家庄园大门';if(z>=40)return '荣誉庭院';if(x<5&&x>=-12.8&&z>=15&&z<=25.8&&ground>=4.4)return ground>7.7?'乐师楼座':ground>4.65?'楼座侧梯':'皇家宴会厅';if(inCourt(x,z)||ground>3&&canopyWalk(x,z))return courtRoom(x,z,ground);if(ground>.02&&ground<4.47&&z>=15.65&&z<=21.05&&foyerHeight(x,z,ground)!=null)return "入户大厅 · 双跑楼梯";if(ground>=3.4&&ground<4.9&&x>9.8&&z<15)return '二楼 · 东侧观景廊';if(ground>4.4&&z>=15)return z>=23&&x>=3&&x<=19?'二楼 · 前庭大阳台':x<3?'二楼 · 车库楼上休闲厅':x>=19?'二楼 · 客房翼起居室':'二楼 · 中央会客厅';if(x>=-9.5&&x<=3&&z>=26&&z<=34)return '花园车库';if(x>=19&&x<=34&&z>=15&&z<=33.3)return z<22?'花园图书馆':z<=30?'露台客房':'客房露台';if(x>=3&&x<=19&&z>=23&&z<=26.75&&Math.abs(x-12)>3.2)return '前庭檐廊';if(z>15&&z<26&&x>=-13&&x<5)return x< -4?'宴会餐厅':'台球会所';if(z>23&&z<=29&&x>8.8&&x<15.2)return '正门门廊';if(z>=23)return '前庭花园';if(z>=15&&x>=5&&x<=19)return '入户大厅';if(z>=5&&z<15&&x>=10&&x<=14)return '迎宾长廊';if(x>25||x>10&& (z< -10||z>12))return '观邸草坪';if(z<-10)return (Math.round(ground/rise)+1)+'F · '+wingName(x,z,ground);if(x>10)return '泳池露台';if(z>8)return '私人影院';if(x>=0)return '挑高客厅';if(z<0)return '厨房餐厅';if(x< -4)return '主卧';return z<4?'衣帽间':'主浴室'}
 function blocked(x,z){if(z< -12&&z> -18&&Math.abs(x-px)<.3&&Math.abs(z-pz)<.3){for(const edge of [2,4,6,8])if((px-edge)*(x-edge)<=0&&px!==x){const bottom=edge<=4?0:rise,top=bottom+rise;if(ground>=bottom-.1&&ground<=top+.1)return true}}
- if(support(x,z,ground)===null||Math.abs(support(x,z,ground)-ground)>.37)return true;const south=(z>=15&&z<=57&&x>=-15&&x<=38);if(ground<3.4&&!south&&(x>42||x>10&&z< -24||z>=-10&&(x< -10||z>(x>10?18:15)||x<0&&z>8||x<10&&z< -24)))return true;
+ if(support(x,z,ground)===null||Math.abs(support(x,z,ground)-ground)>.37)return true;const south=(z>=15&&z<=82&&x>=-15&&x<=38);if(ground<3.4&&privateLevel(x,z)===undefined&&!south&&!inCourt(x,z)&&(x>42||x>10&&z< -24||z>=-10&&(x< -10||z>(x>10?18:15)||x<0&&z>8||x<10&&z< -24)))return true;
  for(const ob of obstacles){if(ground+.45>=(ob.high??3.2)||ground+1.55<=(ob.low??-1))continue;const dx=x-ob.x,dz=z-ob.z,c=Math.cos(ob.a),s=Math.sin(ob.a),u=Math.max(0,Math.abs(c*dx-s*dz)-ob.w/2),v=Math.max(0,Math.abs(s*dx+c*dz)-ob.d/2);if(u*u+v*v<.21*.21)return true}return false}
 function resetJoy(){jx=jz=0;joyId=null;$('joy').firstElementChild.style.transform=''}
 function stop(){active=false;keys.clear();resetJoy();drag=null;document.body.classList.remove('playing');$('start').textContent='继续参观　 →';if(document.pointerLockElement)document.exitPointerLock()}
@@ -682,7 +1021,7 @@ world.onpointerdown=e=>{if(active&&!document.pointerLockElement&&!drag){drag={id
 world.onpointermove=e=>{if(active&&drag?.id===e.pointerId){look(e.clientX-drag.x,e.clientY-drag.y);drag.x=e.clientX;drag.y=e.clientY}};world.onlostpointercapture=()=>drag=null;
 const joy=$('joy');function moveJoy(e){let r=joy.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,z=e.clientY-r.top-r.height/2,n=Math.max(32,Math.hypot(x,z));jx=x/n;jz=-z/n;joy.firstElementChild.style.transform='translate('+jx*32+'px,'+(-jz*32)+'px)'}
 joy.onpointerdown=e=>{if(joyId!==null)return;joyId=e.pointerId;joy.setPointerCapture(joyId);moveJoy(e)};joy.onpointermove=e=>{if(joyId===e.pointerId)moveJoy(e)};joy.onlostpointercapture=resetJoy;
-function show(mode){if(active)stop();let html='<h2>漫游操作</h2><p>WASD 或方向键控制前后左右移动，按住 Shift 加速。移动鼠标环顾四周，按 Esc 释放鼠标并暂停。</p><p>手机上用左下摇杆行走，同时在画面空白处滑动即可转动视角。</p>';if(mode==='map'){const mx=6+(px+10)*2,mz=6+(pz+10)*2;html='<h2>别墅平面图</h2><svg class="plan" viewBox="0 0 83 62"><rect x="46" y="6" width="30" height="44" fill="#d6dac4"/><rect x="53" y="13" width="17" height="26" rx="1" fill="#9dcac3"/><path d="M6 6H46V56H26V42H6ZM26 6V15m0 4v9m0 3v11M6 26h4m4 0h12M18 26v2m0 4v10m0-8h2m3 0h3M26 42h12m4 0h4"/><text x="16" y="17">厨房餐厅</text><text x="12" y="36">主卧</text><text x="22" y="29">衣帽间</text><text x="22" y="39">浴室</text><text x="36" y="27">挑高客厅</text><text x="36" y="50">私人影院</text><text x="61" y="28">泳池露台</text><circle cx="'+mx+'" cy="'+mz+'" r="1.4" fill="#ba5c34" stroke="white" stroke-width=".5"/></svg><p>当前位置 · '+place(px,pz)+'</p>'}$('content').innerHTML=html;if(mode==='map'){const floor=Math.round(ground/rise);$('content').insertAdjacentHTML('afterbegin','<h2>三层导览</h2><p>沿前庭石径上台阶，穿过正门进入大厅。左侧经台球会所和宴会餐厅可到车库；右侧是图书馆，穿过书厅可到客房与露台，直行穿过迎宾长廊后左转进入客厅。客厅壁炉左侧门通往北翼。进入楼梯厅，沿第一段楼梯向北上二楼。向东穿过平台门洞，沿观景廊可到中央会客厅、前庭大阳台和两翼二楼。要去三楼，在平台右转，沿第二段楼梯向南上三楼。</p>'+names.map((row,i)=>'<p><b>'+['一层','二层','三层'][i]+'</b>　'+row.join(' · ')+'</p>').join(''));if(pz>=15){$('content').querySelector('.plan').outerHTML='<svg class="plan" viewBox="-15 13 52 45"><rect x="-13" y="15" width="18" height="11" fill="#d8c5a5"/><rect x="5" y="15" width="14" height="8" fill="#dfd4bb"/><rect x="9" y="23" width="6" height="6" fill="#c8b391"/><rect x="-9.5" y="26" width="12.5" height="8" fill="#bbc4ba"/><rect x="19" y="15" width="15" height="18" fill="#d6c7ad"/><text style="font-size:1.6px" x="-3" y="31">车库</text><text style="font-size:1.6px" x="26" y="19">图书馆</text><text style="font-size:1.6px" x="26" y="26">客房</text><text style="font-size:1.5px" x="26" y="32">露台</text><path d="M12 29V54M-4 15v11"/><text style="font-size:1.6px" x="-8.5" y="21">宴会餐厅</text><text style="font-size:1.6px" x=".5" y="21">台球会所</text><text style="font-size:1.6px" x="12" y="19">入户大厅</text><circle cx="'+px+'" cy="'+pz+'" r=".55" fill="#bd5733"/></svg>'}else if(pz< -10)$('content').querySelector('.plan').remove();$('content').querySelectorAll('h2')[1].textContent=pz< -10?'北翼':pz>=15?'前庭与接待翼':'一层南翼'}panel.showModal()}
+function show(mode){if(active)stop();let html='<h2>漫游操作</h2><p>WASD 或方向键控制前后左右移动，按住 Shift 加速。移动鼠标环顾四周，按 Esc 释放鼠标并暂停。</p><p>手机上用左下摇杆行走，同时在画面空白处滑动即可转动视角。</p>';if(mode==='map'){const mx=6+(px+10)*2,mz=6+(pz+10)*2;html='<h2>别墅平面图</h2><svg class="plan" viewBox="0 0 83 62"><rect x="46" y="6" width="30" height="44" fill="#d6dac4"/><rect x="53" y="13" width="17" height="26" rx="1" fill="#9dcac3"/><path d="M6 6H46V56H26V42H6ZM26 6V15m0 4v9m0 3v11M6 26h4m4 0h12M18 26v2m0 4v10m0-8h2m3 0h3M26 42h12m4 0h4"/><text x="16" y="17">厨房餐厅</text><text x="12" y="36">主卧</text><text x="22" y="29">衣帽间</text><text x="22" y="39">浴室</text><text x="36" y="27">挑高客厅</text><text x="36" y="50">私人影院</text><text x="61" y="28">泳池露台</text><circle cx="'+mx+'" cy="'+mz+'" r="1.4" fill="#ba5c34" stroke="white" stroke-width=".5"/></svg><p>当前位置 · '+place(px,pz)+'</p>'}$('content').innerHTML=html;if(mode==='map'){const floor=Math.round(ground/rise);$('content').insertAdjacentHTML('afterbegin','<h2>三层导览</h2><p>穿过庄园铁门，沿柏树大道经过双喷泉。登大厅楼梯到二楼后，由中央会客厅西门进入皇家宴会厅；沿西墙侧梯登上乐师楼座。沿前庭石径上台阶，穿过正门进入大厅。要上大阳台，就近走左侧或右侧楼梯：在半层平台折返，上到中央会客厅后，从中间门洞往前走。左侧经台球会所和宴会餐厅可到车库；右侧是图书馆，穿过书厅可到客房与露台。要去肖像长廊，从主楼二楼北翼书房北门平层进入。沿长廊向东可到三间国事厅，向西接树冠观景廊和私园礼阶。从客厅穿过厨房餐厅，西墙门后的木廊通往王室私园。沿回廊可到早餐室、家庭起居厅和画室；早餐室东门接回北翼。主楼二楼西端连廊可到树冠观景廊。客厅壁炉左侧门通往北翼。进入楼梯厅，沿第一段楼梯向北上二楼。向东穿过平台门洞，沿观景廊可到中央会客厅、前庭大阳台和两翼二楼。要去三楼，在平台右转，沿第二段楼梯向南上三楼。</p>'+names.map((row,i)=>'<p><b>'+['一层','二层','三层'][i]+'</b>　'+row.join(' · ')+'</p>').join(''));if(pz>=15){$('content').querySelector('.plan').outerHTML='<svg class="plan" viewBox="-15 13 52 45"><rect x="-13" y="15" width="18" height="11" fill="#d8c5a5"/><rect x="5" y="15" width="14" height="8" fill="#dfd4bb"/><rect x="9" y="23" width="6" height="6" fill="#c8b391"/><rect x="-9.5" y="26" width="12.5" height="8" fill="#bbc4ba"/><rect x="19" y="15" width="15" height="18" fill="#d6c7ad"/><text style="font-size:1.6px" x="-3" y="31">车库</text><text style="font-size:1.6px" x="26" y="19">图书馆</text><text style="font-size:1.6px" x="26" y="26">客房</text><text style="font-size:1.5px" x="26" y="32">露台</text><path d="M12 29V54M-4 15v11"/><text style="font-size:1.6px" x="-8.5" y="21">宴会餐厅</text><text style="font-size:1.6px" x=".5" y="21">台球会所</text><text style="font-size:1.6px" x="12" y="19">入户大厅</text><circle cx="'+px+'" cy="'+pz+'" r=".55" fill="#bd5733"/></svg>'}else if(pz< -10)$('content').querySelector('.plan').remove();$('content').querySelectorAll('h2')[1].textContent=pz< -10?'北翼':pz>=15?'前庭与接待翼':'一层南翼'}if(mode==='map'&&(inCourt(px,pz)||canopyWalk(px,pz))){const old=$('content').querySelector('.plan');if(old)old.remove();const title=$('content').querySelectorAll('h2')[1];title.textContent=ground>3?'树冠观景廊':'西侧内庭院';title.insertAdjacentHTML('afterend','<svg class="plan" viewBox="-42 -22 34 37"><rect x="-40" y="-20" width="26" height="33" fill="#d8cbb2"/><rect x="-29" y="-9" width="11.6" height="13" fill="#a8b797"/><rect x="-14" y="-3.3" width="4" height="2.6" fill="#aa9074"/><text x="-36" y="-3" style="font-size:1.5px">起居厅</text><text x="-23" y="-16" style="font-size:1.5px">早餐室</text><text x="-23" y="10" style="font-size:1.5px">画室</text><text x="-23" y="-2" style="font-size:1.5px">王室私园</text><circle cx="'+px+'" cy="'+pz+'" r=".65" fill="#bb603e"/></svg>')}if(mode==='map'&&(pz>39||ground>=4.45&&px<5&&pz>=15&&pz<26)){const old=$('content').querySelector('.plan');if(old)old.remove();const title=$('content').querySelectorAll('h2')[1],garden=pz>39;title.textContent=garden?'皇家庄园南轴线':'宴会厅与楼座';const detail=garden?'<rect x="-13" y="15" width="47" height="16" fill="#cfbea4"/><path d="M12 80V28M5 73h4m6 0h5"/><circle cx="1.7" cy="42" r="2.5" fill="#83ada6"/><circle cx="22.3" cy="42" r="2.5" fill="#83ada6"/><text x="12" y="24">正门与阳台</text><text x="21" y="57">荣誉庭院</text><text x="23" y="74">庄园大门</text>':'<rect x="-12.8" y="15" width="17.8" height="10.8" fill="#d6bd98"/><rect x="-12.8" y="21.8" width="17.8" height="4" fill="#bea484"/><text style="font-size:1.4px" x="-3" y="19">舞池</text><text style="font-size:1.4px" x="-3" y="24.4">乐师楼座</text>';title.insertAdjacentHTML('afterend','<svg class="plan" viewBox="'+(garden?'-16 12 55 72':'-15 13 24 15')+'">'+detail+'<circle cx="'+px+'" cy="'+pz+'" r=".6" fill="#b65b39"/></svg>')}if(mode==='map'&&privateLevel(px,pz)!==undefined){const title=$('content').querySelectorAll('h2')[1];title.textContent='王室私园路线';$('content').querySelector('.plan')?.remove();title.insertAdjacentHTML('afterend','<svg class="plan" viewBox="-34 -35 78 58"><path d="M34 -3V-27.6H-15.6V-7.9H-26M-1.9 -22V-27.6"/><text x="-1.9" y="-20">二楼书房</text><text x="9" y="-30">肖像长廊</text><text x="-21" y="-13">树冠观景廊</text><text x="-25" y="-4">王室私园</text><circle cx="'+px+'" cy="'+pz+'" r=".85" fill="#b65b39"/></svg>')}if(mode==='map'&&ground>3&&stateRoom(px,pz)){const title=$('content').querySelectorAll('h2')[1];title.textContent='东翼国事套厅';$('content').querySelector('.plan')?.remove();title.insertAdjacentHTML('afterend','<svg class="plan" viewBox="30 -32 24 32"><rect x="36.2" y="-29.5" width="13.8" height="26.5" fill="#d8cdb5"/><path d="M36.2 -20.5h5.8m2.4 0H50M36.2 -12H42m2.4 0H50"/><text style="font-size:1.6px" x="43" y="-24">蓝绘国事餐厅</text><text style="font-size:1.6px" x="43" y="-16">白金会见厅</text><text style="font-size:1.6px" x="43" y="-7">绿绘客厅</text><circle cx="'+px+'" cy="'+pz+'" r=".5" fill="#a84e35"/></svg>')}panel.showModal()}
 $('help').onclick=()=>show('help');$('map').onclick=()=>show('map');$('close').onclick=()=>panel.close();
 function walk(dx,dz){if(!blocked(px+dx,pz)){px+=dx;ground=support(px,pz,ground)}if(!blocked(px,pz+dz)){pz+=dz;ground=support(px,pz,ground)}}
 function tick(ms){const dt=Math.min(.045,(ms-then)/1000);then=ms;if(active){let f=jz+Number(keys.has('KeyW')||keys.has('ArrowUp'))-Number(keys.has('KeyS')||keys.has('ArrowDown')),r=jx+Number(keys.has('KeyD')||keys.has('ArrowRight'))-Number(keys.has('KeyA')||keys.has('ArrowLeft')),n=Math.max(1,Math.hypot(r,f)),step=dt*(keys.has('ShiftLeft')||keys.has('ShiftRight')?4.4:2.45)/n;
